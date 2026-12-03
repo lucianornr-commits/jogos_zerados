@@ -2081,3 +2081,8 @@ body:has(.backlog-lista) .main-content {
   }
 
 }
+
+/* ===== HI-SCORES: BOTÃO VISÍVEL SOMENTE COM LOGIN ===== */
+#adicionar-hiscore[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Jogos Zerados</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css" media="(max-width: 768px)">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- ===== BARRA LATERAL ===== -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <i data-lucide="gamepad-2" class="brand-icon"></i>
+      <span>MENU</span>
+    </div>
+
+    <nav class="navigation" aria-label="Menu principal">
+
+      <a class="nav-item" href="index.html">
+        <i data-lucide="trophy"></i>
+        <span>Zerados</span>
+      </a>
+
+      <a class="nav-item" href="backlog.html">
+        <i data-lucide="clock-3"></i>
+        <span>Backlog</span>
+      </a>
+
+      <a class="nav-item" href="dropados.html">
+        <i data-lucide="x"></i>
+        <span>Dropados</span>
+      </a>
+
+      <button class="nav-item" type="button">
+        <i data-lucide="target"></i>
+        <span>Desafios</span>
+      </button>
+
+      <button class="nav-item" type="button">
+        <i data-lucide="shopping-cart"></i>
+        <span>Aquisições</span>
+      </button>
+
+      <a class="nav-item active" href="hi-scores.html">
+        <i data-lucide="chart-no-axes-column-increasing"></i>
+        <span>Hi-Scores</span>
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main-content">
+
+    <section class="page-heading">
+      <div class="heading-icon">
+        <i data-lucide="chart-no-axes-column-increasing"></i>
+      </div>
+
+      <h1>Hi-Scores</h1>
+    </section>
+
+    <!-- ===== ÁREA DO BOTÃO (usada no cadastro) ===== -->
+        <div class="backlog-cabecalho">
+      <button type="button" class="add-button" id="adicionar-hiscore" hidden>
+        <i data-lucide="plus"></i>
+        <span>Adicionar hi-score</span>
+      </button>
+    </div>
+
+    <!-- ===== TABELA DE HI-SCORES ===== -->
+    <section class="backlog-lista">
+
+      <table class="backlog-tabela">
+
+        <thead>
+          <tr>
+            <th>Jogo</th>
+            <th>Hi-Score</th>
+            <th>Data</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody id="hiscores-corpo">
+          <tr><td colspan="4">Nenhum hi-score cadastrado ainda.</td></tr>
+        </tbody>
+
+      </table>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ===== JANELA DE CADASTRO ===== -->
+<div id="modal-hiscore" class="modal-overlay" aria-hidden="true">
+
+  <div class="modal-conteudo"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modal-hiscore-titulo">
+
+    <div class="modal-cabecalho">
+      <h2 id="modal-hiscore-titulo">Adicionar hi-score</h2>
+
+      <button type="button"
+              id="fechar-modal-hiscore"
+              class="fechar-modal"
+              aria-label="Fechar">×</button>
+    </div>
+
+    <form id="form-hiscore" autocomplete="off">
+
+      <div class="campo">
+        <label for="hiscore-jogo">Jogo:</label>
+        <input type="text" id="hiscore-jogo" required>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label for="hiscore-pontos">Hi-Score:</label>
+          <input type="number" id="hiscore-pontos" min="0" step="1" required>
+        </div>
+
+        <div class="campo">
+
+          <label for="hiscore-data">Data:</label>
+          <input type="date" id="hiscore-data" required>
+        </div>
+
+      </div>
+
+      <div class="modal-acoes">
+        <button type="button" id="cancelar-hiscore" class="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn-salvar">Salvar hi-score</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+<script>
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/hi-scores.js"></script>
+
+</body>
+</html>
