@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Desafios | Frankenstein Gamer</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css" media="(max-width: 768px)">
+  <link rel="stylesheet" href="css/desafios.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <i data-lucide="gamepad-2" class="brand-icon"></i>
+      <span>MENU</span>
+    </div>
+
+    <nav class="navigation" aria-label="Menu principal">
+
+      <a class="nav-item" href="index.html">
+        <i data-lucide="trophy"></i>
+        <span>Zerados</span>
+      </a>
+
+      <a class="nav-item" href="backlog.html">
+        <i data-lucide="clock-3"></i>
+        <span>Backlog</span>
+      </a>
+
+      <a class="nav-item" href="dropados.html">
+        <i data-lucide="x"></i>
+        <span>Dropados</span>
+      </a>
+
+      <a class="nav-item active" href="desafios.html">
+        <i data-lucide="target"></i>
+        <span>Desafios</span>
+      </a>
+
+      <button class="nav-item" type="button">
+        <i data-lucide="shopping-cart"></i>
+        <span>Aquisições</span>
+      </button>
+
+      <a class="nav-item" href="hi-scores.html">
+        <i data-lucide="chart-no-axes-column-increasing"></i>
+        <span>Hi-Scores</span>
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content desafios-conteudo">
+
+    <!-- CABEÇALHO -->
+    <header class="desafios-cabecalho">
+
+      <div class="desafios-titulo">
+        <div class="heading-icon">
+          <i data-lucide="target"></i>
+        </div>
+
+        <div>
+          <h1>Desafios</h1>
+          <p>Complete séries, franquias ou temas e acompanhe seu progresso.</p>
+        </div>
+      </div>
+
+      <button type="button" class="add-button" id="adicionar-desafio">
+        <i data-lucide="plus"></i>
+        <span>Novo desafio</span>
+      </button>
+
+    </header>
+
+    <!-- ÁREA PRINCIPAL -->
+    <section class="desafios-layout">
+
+      <!-- COLUNA ESQUERDA: DESAFIOS -->
+      <aside class="desafios-lista">
+
+        <div class="desafios-cartoes" id="desafios-cartoes">
+
+  <div class="desafios-vazio">
+    <i data-lucide="target"></i>
+    <h3>Nenhum desafio cadastrado</h3>
+    <p>Clique em Novo desafio para começar sua jornada!</p>
+  </div>
+
+</div>
+
+      </aside>
+
+            <!-- COLUNA DIREITA: DETALHES -->
+      <section class="desafio-detalhes">
+
+        <!-- APRESENTAÇÃO DO DESAFIO -->
+        <section class="desafio-resumo desafio-sem-selecao" id="desafio-resumo">
+
+  <div class="desafio-vazio">
+    <i data-lucide="target"></i>
+
+    <h2>Nenhum desafio selecionado</h2>
+
+    <p>
+      Selecione um desafio na lista ao lado para visualizar
+      seus jogos e acompanhar seu progresso.
+    </p>
+  </div>
+
+</section>
+
+        <!-- LISTA DE JOGOS -->
+        <section class="desafio-jogos">
+
+          <div class="desafio-jogos-cabecalho">
+            <h2>Jogos do Desafio</h2>
+
+            <button
+              type="button"
+              class="add-button"
+              id="adicionar-jogo-desafio"
+              hidden
+            >
+              <i data-lucide="plus"></i>
+              <span>Adicionar jogo</span>
+            </button>
+          </div>
+
+          <div
+            class="desafio-jogos-lista"
+            id="desafio-jogos-lista"
+          >
+          </div>
+
+          <div class="desafio-informacao">
+            <i data-lucide="info"></i>
+
+            <div>
+              <strong>Associação com o cadastro principal</strong>
+              <p>
+                Jogos vinculados ao seu registro principal são marcados
+                como concluídos automaticamente quando você os zerar.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </section>
+
+    </section>
+
+    <!-- MODAL: NOVO DESAFIO -->
+    <div class="modal-overlay" id="modal-desafio">
+
+      <div class="modal-container">
+
+        <div class="modal-header">
+          <h2>Novo desafio</h2>
+
+          <button type="button" class="modal-fechar" id="fechar-modal-desafio">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="form-desafio">
+
+          <div class="form-group">
+            <label for="desafio-nome">Nome do desafio *</label>
+            <input
+              type="text"
+              id="desafio-nome"
+              placeholder="Ex.: Franquia Kirby"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="desafio-descricao">Descrição</label>
+            <textarea
+              id="desafio-descricao"
+              rows="3"
+              placeholder="Descreva o objetivo deste desafio..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="desafio-imagem">Imagem de capa (URL)</label>
+            <input
+              type="url"
+              id="desafio-imagem"
+              placeholder="https://..."
+            >
+          </div>
+
+          <div class="modal-acoes">
+            <button type="button" class="btn-cancelar" id="cancelar-desafio">
+              Cancelar
+            </button>
+
+            <button type="submit" class="add-button">
+              <i data-lucide="save"></i>
+              <span>Salvar desafio</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+
+  </main>
+
+</div>
+
+<script>
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/desafios.js"></script>
+
+
+</body>
+</html>
