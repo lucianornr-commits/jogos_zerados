@@ -194,6 +194,10 @@ function renderizarDesafios(desafios, jogosDesafios) {
 // Desafio atualmente selecionado
 let desafioSelecionado = null;
 
+// ID do desafio em edição.
+// null significa que estamos cadastrando um novo desafio.
+let desafioEditandoId = null;
+
 // =========================================
 // ABRIR DETALHES DO DESAFIO
 // =========================================
@@ -202,8 +206,9 @@ function abrirDesafio(desafio) {
     // Guardar desafio atualmente selecionado
   desafioSelecionado = desafio;
 
-  // Exibir botão para adicionar jogos
-  document.getElementById("adicionar-jogo-desafio").hidden = false;
+    // Exibir botão somente para o administrador
+  document.getElementById("adicionar-jogo-desafio").hidden =
+    !administradorDesafios;
   const resumo = document.getElementById("desafio-resumo");
 
   if (!resumo) return;
@@ -218,8 +223,28 @@ function abrirDesafio(desafio) {
   resumo.classList.remove("desafio-sem-selecao");
 
   resumo.innerHTML = `
-        <div class="desafio-detalhe-banner">
+    <div class="desafio-detalhe-banner">
       ${imagem}
+
+      ${administradorDesafios ? `
+  <div class="desafio-banner-acoes">
+    <button
+      type="button"
+      id="editar-desafio"
+      title="Editar desafio"
+    >
+      <i data-lucide="pencil"></i>
+    </button>
+
+    <button
+      type="button"
+      id="excluir-desafio"
+      title="Excluir desafio"
+    >
+      <i data-lucide="trash-2"></i>
+    </button>
+  </div>
+` : ""}
     </div>
 
     <div class="desafio-detalhe-titulo">
@@ -250,6 +275,81 @@ function abrirDesafio(desafio) {
   <div id="desafio-progresso-barra" style="width: 0%"></div>
 </div>
  `;
+
+   // Abrir modal para editar o desafio
+  const botaoEditarDesafio = document.getElementById("editar-desafio");
+
+  if (botaoEditarDesafio) {
+    botaoEditarDesafio.addEventListener("click", () => {
+      desafioEditandoId = desafio.id;
+
+      document.getElementById("desafio-nome").value = desafio.nome;
+      document.getElementById("desafio-descricao").value =
+        desafio.descricao || "";
+      document.getElementById("desafio-imagem").value =
+        desafio.imagem_url || "";
+
+      modalDesafio.querySelector(".modal-header h2").textContent =
+        "Editar desafio";
+
+      formularioDesafio.querySelector('button[type="submit"] span').textContent =
+        "Salvar alterações";
+
+      modalDesafio.classList.add("ativo");
+    });
+  }
+
+     // Excluir desafio
+  const botaoExcluirDesafio = document.getElementById("excluir-desafio");
+
+  if (botaoExcluirDesafio) {
+    botaoExcluirDesafio.addEventListener("click", async () => {
+
+      const confirmar = confirm(
+        `Tem certeza que deseja excluir o desafio "${desafio.nome}"?\n\nTodos os jogos adicionados a este desafio também serão removidos.`
+      );
+
+      if (!confirmar) return;
+
+      const { error } = await bancoDesafios
+        .from("desafios")
+        .delete()
+        .eq("id", desafio.id);
+
+      if (error) {
+        console.error("Erro ao excluir desafio:", error);
+        alert("Não foi possível excluir o desafio. Confira o Console.");
+        return;
+      }
+
+      desafioSelecionado = null;
+
+      await carregarDesafios();
+
+      const resumo = document.getElementById("desafio-resumo");
+
+      resumo.classList.add("desafio-sem-selecao");
+
+      resumo.innerHTML = `
+        <div class="desafio-vazio">
+          <i data-lucide="target"></i>
+          <h2>Nenhum desafio selecionado</h2>
+          <p>
+            Selecione um desafio na lista ao lado para visualizar
+            seus jogos e acompanhar seu progresso.
+          </p>
+        </div>
+      `;
+
+      document.getElementById("desafio-jogos-lista").innerHTML = "";
+
+      document.getElementById("adicionar-jogo-desafio").hidden = true;
+
+      if (window.lucide) window.lucide.createIcons();
+
+      alert("Desafio excluído com sucesso!");
+    });
+  }
 
   // Destacar o cartão selecionado
   document.querySelectorAll(".desafio-card").forEach(card => {
@@ -325,19 +425,19 @@ async function carregarJogosDoDesafio(desafioId) {
 
     const concluido = jogo.jogo_id !== null;
 
-    return `
+        return `
       <div class="desafio-jogo-item">
         <div class="desafio-jogo-info">
           <h3>${nome}</h3>
           <span>${plataforma}</span>
         </div>
 
-                <div class="desafio-jogo-status ${concluido ? "concluido" : "pendente"}">
+        <div class="desafio-jogo-status ${concluido ? "concluido" : "pendente"}">
           <i data-lucide="${concluido ? "check-circle" : "clock"}"></i>
           ${concluido ? "Zerado" : "Pendente"}
         </div>
 
-        ${!concluido ? `
+        ${administradorDesafios && !concluido ? `
           <button
             type="button"
             class="btn-associar-jogo"
@@ -345,6 +445,30 @@ async function carregarJogosDoDesafio(desafioId) {
             <i data-lucide="link"></i>
             Associar ao cadastro principal
           </button>
+        ` : ""}
+
+        ${administradorDesafios ? `
+          <div class="desafio-jogo-acoes">
+
+            ${!concluido ? `
+              <button
+                type="button"
+                class="btn-editar-jogo-desafio"
+                data-jogo-desafio-id="${escaparHTML(jogo.id)}"
+                title="Editar jogo">
+                <i data-lucide="pencil"></i>
+              </button>
+            ` : ""}
+
+            <button
+              type="button"
+              class="btn-excluir-jogo-desafio"
+              data-jogo-desafio-id="${escaparHTML(jogo.id)}"
+              title="Remover jogo">
+              <i data-lucide="trash-2"></i>
+            </button>
+
+          </div>
         ` : ""}
       </div>
     `;
@@ -393,6 +517,16 @@ botaoNovoDesafio.addEventListener("click", () => {
 function fecharModalDesafio() {
   modalDesafio.classList.remove("ativo");
   formularioDesafio.reset();
+
+  // Limpar o modo de edição
+  desafioEditandoId = null;
+
+  // Restaurar o título e o botão do cadastro
+  modalDesafio.querySelector(".modal-header h2").textContent =
+    "Novo desafio";
+
+  formularioDesafio.querySelector('button[type="submit"] span').textContent =
+    "Salvar desafio";
 }
 
 botaoFecharModal.addEventListener("click", fecharModalDesafio);
@@ -415,7 +549,7 @@ formularioDesafio.addEventListener("submit", async (evento) => {
     return;
   }
 
-  const novoDesafio = {
+  const dadosDesafio = {
     nome: nome,
     descricao: descricao || null,
     imagem_url: imagemUrl || null
@@ -426,13 +560,32 @@ formularioDesafio.addEventListener("submit", async (evento) => {
   botaoSalvar.disabled = true;
   botaoSalvar.innerText = "Salvando...";
 
-  const { data, error } = await bancoDesafios
-    .from("desafios")
-    .insert([novoDesafio])
-    .select();
+  let error;
+
+  if (desafioEditandoId) {
+    // Atualizar desafio existente
+    const resultado = await bancoDesafios
+      .from("desafios")
+      .update(dadosDesafio)
+      .eq("id", desafioEditandoId);
+
+    error = resultado.error;
+
+  } else {
+    // Cadastrar novo desafio
+    const resultado = await bancoDesafios
+      .from("desafios")
+      .insert([dadosDesafio]);
+
+    error = resultado.error;
+  }
 
   botaoSalvar.disabled = false;
-  botaoSalvar.innerHTML = '<i data-lucide="save"></i><span>Salvar desafio</span>';
+
+  botaoSalvar.innerHTML = `
+    <i data-lucide="save"></i>
+    <span>${desafioEditandoId ? "Salvar alterações" : "Salvar desafio"}</span>
+  `;
 
   if (window.lucide) {
     window.lucide.createIcons();
@@ -444,13 +597,26 @@ formularioDesafio.addEventListener("submit", async (evento) => {
     return;
   }
 
-  console.log("Desafio cadastrado:", data);
+  const estavaEditando = Boolean(desafioEditandoId);
+
+  // Atualizar os dados do desafio selecionado
+  if (estavaEditando && desafioSelecionado) {
+    desafioSelecionado = {
+      ...desafioSelecionado,
+      ...dadosDesafio
+    };
+  }
 
   fecharModalDesafio();
 
   await carregarDesafios();
 
-  alert("Desafio cadastrado com sucesso!");
+  if (estavaEditando && desafioSelecionado) {
+    abrirDesafio(desafioSelecionado);
+    alert("Desafio atualizado com sucesso!");
+  } else {
+    alert("Desafio cadastrado com sucesso!");
+  }
 });
 
 // =========================================
@@ -497,6 +663,7 @@ const botaoFecharModalJogo = document.getElementById("fechar-modal-jogo");
 const botaoCancelarJogo = document.getElementById("cancelar-jogo-desafio");
 
 const formularioJogoDesafio = document.getElementById("form-jogo-desafio");
+let jogoDesafioEditandoId = null;
 
 // Abrir modal
 botaoAdicionarJogo.addEventListener("click", () => {
@@ -513,6 +680,14 @@ function fecharModalJogoDesafio() {
   modalJogoDesafio.classList.remove("ativo");
   formularioJogoDesafio.reset();
   selecionarModoJogo("existente");
+
+  jogoDesafioEditandoId = null;
+
+  modalJogoDesafio.querySelector(".modal-header h2").textContent =
+    "Adicionar jogo";
+
+  formularioJogoDesafio.querySelector('button[type="submit"] span').textContent =
+    "Adicionar jogo";
 }
 
 botaoFecharModalJogo.addEventListener("click", fecharModalJogoDesafio);
@@ -543,6 +718,44 @@ formularioJogoDesafio.addEventListener("submit", async (evento) => {
 
         // Adicionar jogo manualmente (ainda não zerado)
     if (!modoExistente) {
+              // Atualizar jogo manual existente
+        if (jogoDesafioEditandoId) {
+
+            const nomeManual = document
+                .getElementById("jogo-manual-nome")
+                .value.trim();
+
+            const plataformaManual = document
+                .getElementById("jogo-manual-plataforma")
+                .value.trim();
+
+            if (!nomeManual) {
+                alert("Informe o nome do jogo.");
+                return;
+            }
+
+            const { error } = await bancoDesafios
+                .from("desafio_jogos")
+                .update({
+                    jogo_nome: nomeManual,
+                    plataforma: plataformaManual || null
+                })
+                .eq("id", jogoDesafioEditandoId);
+
+            if (error) {
+                console.error("Erro ao editar jogo:", error);
+                alert("Não foi possível atualizar o jogo. Confira o Console.");
+                return;
+            }
+
+            fecharModalJogoDesafio();
+
+            await carregarJogosDoDesafio(desafioSelecionado.id);
+
+            alert("Jogo atualizado com sucesso!");
+
+            return;
+        }
         const nomeManual = document
             .getElementById("jogo-manual-nome")
             .value.trim();
@@ -645,6 +858,88 @@ const formularioAssociarJogo = document.getElementById("form-associar-jogo");
 
 let jogoDesafioParaAssociar = null;
 
+
+// Identificar clique no botão de editar jogo
+document.getElementById("desafio-jogos-lista").addEventListener("click", async (evento) => {
+
+  const botao = evento.target.closest(".btn-editar-jogo-desafio");
+
+  if (!botao) return;
+
+  const jogoId = botao.dataset.jogoDesafioId;
+
+  const { data: jogo, error } = await bancoDesafios
+    .from("desafio_jogos")
+    .select("id, jogo_nome, plataforma, jogo_id")
+    .eq("id", jogoId)
+    .single();
+
+  if (error) {
+    console.error("Erro ao buscar jogo para edição:", error);
+    alert("Não foi possível carregar os dados do jogo.");
+    return;
+  }
+
+  if (jogo.jogo_id !== null) {
+    alert("Somente jogos cadastrados manualmente podem ser editados aqui.");
+    return;
+  }
+
+  jogoDesafioEditandoId = jogo.id;
+
+  formularioJogoDesafio.reset();
+
+  selecionarModoJogo("manual");
+
+  document.getElementById("jogo-manual-nome").value =
+    jogo.jogo_nome;
+
+  document.getElementById("jogo-manual-plataforma").value =
+    jogo.plataforma || "";
+
+  modalJogoDesafio.querySelector(".modal-header h2").textContent =
+    "Editar jogo";
+
+  formularioJogoDesafio.querySelector('button[type="submit"] span').textContent =
+    "Salvar alterações";
+
+  modalJogoDesafio.classList.add("ativo");
+
+});
+
+// Identificar clique no botão de excluir jogo
+document.getElementById("desafio-jogos-lista").addEventListener("click", async (evento) => {
+
+  const botao = evento.target.closest(".btn-excluir-jogo-desafio");
+
+  if (!botao) return;
+
+  const jogoId = botao.dataset.jogoDesafioId;
+
+  const confirmar = confirm(
+    "Tem certeza que deseja remover este jogo do desafio?\n\nO jogo continuará no cadastro principal, caso esteja associado."
+  );
+
+  if (!confirmar) return;
+
+  const { error } = await bancoDesafios
+    .from("desafio_jogos")
+    .delete()
+    .eq("id", jogoId);
+
+  if (error) {
+    console.error("Erro ao remover jogo do desafio:", error);
+    alert("Não foi possível remover o jogo. Confira o Console.");
+    return;
+  }
+
+  await carregarJogosDoDesafio(desafioSelecionado.id);
+
+  await carregarDesafios();
+
+  alert("Jogo removido do desafio com sucesso!");
+
+});
 
 // Identificar clique no botão de associação
 document.getElementById("desafio-jogos-lista").addEventListener("click", async (evento) => {

@@ -990,6 +990,7 @@
 /* BANNER DO DESAFIO */
 
 .desafio-detalhe-banner {
+  position: relative;
   width: 100%;
   height: 150px;
   overflow: hidden;
@@ -1302,4 +1303,113 @@
 /* Respeitar o controle de visibilidade dos botões */
 #adicionar-desafio[hidden] {
   display: none !important;
+}
+
+/* =========================================
+   AÇÕES DOS JOGOS NOS DESAFIOS
+========================================= */
+
+.desafio-jogo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.desafio-jogo-item:last-child {
+  border-bottom: none;
+}
+
+.desafio-jogo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.desafio-jogo-info h3 {
+  margin: 0 0 5px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desafio-jogo-info span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.desafio-jogo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.desafio-jogo-acoes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.desafio-jogo-acoes button:hover {
+  color: var(--purple-light);
+  border-color: var(--purple-light);
+  background: rgba(118, 101, 242, .10);
+}
+
+.desafio-jogo-acoes button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-associar-jogo {
+  padding: 7px 10px;
+  background: rgba(98, 80, 223, .12);
+  border: 1px solid rgba(118, 101, 242, .35);
+  border-radius: 7px;
+  color: var(--purple-light);
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn-associar-jogo:hover {
+  background: rgba(98, 80, 223, .25);
+  border-color: var(--purple-light);
+}
+
+@media (max-width: 768px) {
+  .desafio-jogo-item {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .desafio-jogo-info {
+    flex: 1 1 calc(100% - 90px);
+  }
+
+  .desafio-jogo-status {
+    order: 3;
+  }
+
+  .btn-associar-jogo {
+    order: 4;
+  }
+
+  .desafio-jogo-acoes {
+    margin-left: auto;
+  }
 }
