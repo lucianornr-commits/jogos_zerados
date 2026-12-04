@@ -293,7 +293,7 @@
 .desafio-estatisticas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 19px 15px;
+  padding: 10px 15px;
 }
 
 .desafio-estatistica {
@@ -334,8 +334,8 @@
 }
 
 .desafio-progresso-geral {
-  height: 8px;
-  margin: 0 20px 20px;
+  height: 7px;
+  margin: 0 20px 12px;
   overflow: hidden;
   background: #29364a;
   border-radius: 10px;
@@ -1314,7 +1314,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 13px 5px;
+  padding: 9px 6px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1412,4 +1412,115 @@
   .desafio-jogo-acoes {
     margin-left: auto;
   }
+}
+
+/* ===== TEXTO SOBRE A IMAGEM DO DESAFIO ===== */
+
+.desafio-detalhe-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 16, 30, .92) 0%,
+    rgba(10, 16, 30, .65) 45%,
+    rgba(10, 16, 30, .05) 100%
+  );
+  pointer-events: none;
+}
+
+.desafio-detalhe-conteudo {
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  bottom: 22px;
+  max-width: 65%;
+}
+
+.desafio-detalhe-conteudo h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.desafio-detalhe-conteudo p {
+  margin: 0;
+  color: #e0e3ed;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .desafio-detalhe-conteudo {
+    left: 16px;
+    bottom: 16px;
+    max-width: 75%;
+  }
+
+  .desafio-detalhe-conteudo h2 {
+    font-size: 21px;
+  }
+}
+
+/* ===== CAPAS DOS JOGOS NOS DESAFIOS ===== */
+
+.desafio-jogo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.desafio-jogo-item:last-child {
+  border-bottom: none;
+}
+
+.desafio-jogo-capa {
+  width: 42px;
+  height: 48px;
+  flex: 0 0 42px;
+  object-fit: cover;
+  background: #222d42;
+  border-radius: 5px;
+}
+
+.desafio-jogo-capa-vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 48px;
+  flex: 0 0 42px;
+  background: #222d42;
+  border-radius: 5px;
+  color: var(--purple-light);
+}
+
+.desafio-jogo-capa-vazia svg {
+  width: 20px;
+  height: 20px;
+}
+
+.desafio-jogo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.desafio-jogo-info h3 {
+  margin: 0 0 5px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desafio-jogo-info span {
+  color: var(--muted);
+  font-size: 11px;
 }

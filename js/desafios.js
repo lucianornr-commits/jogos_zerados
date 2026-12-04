@@ -222,59 +222,49 @@ function abrirDesafio(desafio) {
 
   resumo.classList.remove("desafio-sem-selecao");
 
-  resumo.innerHTML = `
+    resumo.innerHTML = `
     <div class="desafio-detalhe-banner">
       ${imagem}
 
+      <div class="desafio-detalhe-conteudo">
+        <h2>${nome}</h2>
+        <p>${descricao || "Acompanhe seu progresso neste desafio."}</p>
+      </div>
+
       ${administradorDesafios ? `
-  <div class="desafio-banner-acoes">
-    <button
-      type="button"
-      id="editar-desafio"
-      title="Editar desafio"
-    >
-      <i data-lucide="pencil"></i>
-    </button>
+        <div class="desafio-banner-acoes">
+          <button type="button" id="editar-desafio" title="Editar desafio">
+            <i data-lucide="pencil"></i>
+          </button>
 
-    <button
-      type="button"
-      id="excluir-desafio"
-      title="Excluir desafio"
-    >
-      <i data-lucide="trash-2"></i>
-    </button>
-  </div>
-` : ""}
-    </div>
-
-    <div class="desafio-detalhe-titulo">
-      <h2>${nome}</h2>
-      <p>${descricao || "Acompanhe seu progresso neste desafio."}</p>
+          <button type="button" id="excluir-desafio" title="Excluir desafio">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      ` : ""}
     </div>
 
     <div class="desafio-estatisticas">
+      <div class="desafio-estatistica">
+        <span>Jogos</span>
+        <strong id="desafio-total-jogos">0</strong>
+      </div>
 
-  <div class="desafio-estatistica">
-    <span>Jogos</span>
-    <strong id="desafio-total-jogos">0</strong>
-  </div>
+      <div class="desafio-estatistica">
+        <span>Concluídos</span>
+        <strong id="desafio-jogos-concluidos">0</strong>
+      </div>
 
-  <div class="desafio-estatistica">
-    <span>Concluídos</span>
-    <strong id="desafio-jogos-concluidos">0</strong>
-  </div>
+      <div class="desafio-estatistica">
+        <span>Progresso</span>
+        <strong id="desafio-percentual">0%</strong>
+      </div>
+    </div>
 
-  <div class="desafio-estatistica">
-    <span>Progresso</span>
-    <strong id="desafio-percentual">0%</strong>
-  </div>
-
-</div>
-
-<div class="desafio-progresso-geral">
-  <div id="desafio-progresso-barra" style="width: 0%"></div>
-</div>
- `;
+    <div class="desafio-progresso-geral">
+      <div id="desafio-progresso-barra" style="width: 0%"></div>
+    </div>
+  `;
 
    // Abrir modal para editar o desafio
   const botaoEditarDesafio = document.getElementById("editar-desafio");
@@ -376,7 +366,7 @@ async function carregarJogosDoDesafio(desafioId) {
 
   const { data, error } = await bancoDesafios
     .from("desafio_jogos")
-    .select("id, jogo_id, jogo_nome, plataforma")
+    .select("id, jogo_id, jogo_nome, plataforma, capa_url, jogos(capa)")
     .eq("desafio_id", desafioId)
     .order("ordem", { ascending: true });
 
@@ -425,8 +415,29 @@ async function carregarJogosDoDesafio(desafioId) {
 
     const concluido = jogo.jogo_id !== null;
 
+    const urlOriginal = jogo.jogos?.capa || jogo.capa_url;
+
+    let capa = "";
+
+    try {
+        const url = new URL(urlOriginal);
+
+        if (["http:", "https:"].includes(url.protocol)) {
+            capa = escaparHTML(url.href);
+        }
+    } catch {
+        capa = "";
+    }
+
+    const imagemCapa = capa
+        ? `<img class="desafio-jogo-capa" src="${capa}" alt="Capa de ${nome}">`
+        : `<div class="desafio-jogo-capa-vazia">
+             <i data-lucide="gamepad-2"></i>
+           </div>`;
+
         return `
       <div class="desafio-jogo-item">
+       ${imagemCapa}
         <div class="desafio-jogo-info">
           <h3>${nome}</h3>
           <span>${plataforma}</span>
@@ -725,8 +736,12 @@ formularioJogoDesafio.addEventListener("submit", async (evento) => {
                 .getElementById("jogo-manual-nome")
                 .value.trim();
 
-            const plataformaManual = document
+                        const plataformaManual = document
                 .getElementById("jogo-manual-plataforma")
+                .value.trim();
+
+            const capaManual = document
+                .getElementById("jogo-manual-capa")
                 .value.trim();
 
             if (!nomeManual) {
@@ -738,7 +753,8 @@ formularioJogoDesafio.addEventListener("submit", async (evento) => {
                 .from("desafio_jogos")
                 .update({
                     jogo_nome: nomeManual,
-                    plataforma: plataformaManual || null
+                    plataforma: plataformaManual || null,
+                    capa_url: capaManual || null
                 })
                 .eq("id", jogoDesafioEditandoId);
 
@@ -760,8 +776,12 @@ formularioJogoDesafio.addEventListener("submit", async (evento) => {
             .getElementById("jogo-manual-nome")
             .value.trim();
 
-        const plataformaManual = document
+                const plataformaManual = document
             .getElementById("jogo-manual-plataforma")
+            .value.trim();
+
+        const capaManual = document
+            .getElementById("jogo-manual-capa")
             .value.trim();
 
         if (!nomeManual) {
@@ -775,7 +795,8 @@ formularioJogoDesafio.addEventListener("submit", async (evento) => {
                 desafio_id: desafioSelecionado.id,
                 jogo_id: null,
                 jogo_nome: nomeManual,
-                plataforma: plataformaManual || null
+                plataforma: plataformaManual || null,
+                capa_url: capaManual || null
             }]);
 
         if (error) {
@@ -870,7 +891,7 @@ document.getElementById("desafio-jogos-lista").addEventListener("click", async (
 
   const { data: jogo, error } = await bancoDesafios
     .from("desafio_jogos")
-    .select("id, jogo_nome, plataforma, jogo_id")
+    .select("id, jogo_nome, plataforma, jogo_id, capa_url")
     .eq("id", jogoId)
     .single();
 
@@ -896,6 +917,9 @@ document.getElementById("desafio-jogos-lista").addEventListener("click", async (
 
   document.getElementById("jogo-manual-plataforma").value =
     jogo.plataforma || "";
+
+    document.getElementById("jogo-manual-capa").value =
+    jogo.capa_url || "";
 
   modalJogoDesafio.querySelector(".modal-header h2").textContent =
     "Editar jogo";
