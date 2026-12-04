@@ -986,3 +986,320 @@
     justify-content: center;
   }
 }
+
+/* BANNER DO DESAFIO */
+
+.desafio-detalhe-banner {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--background);
+  margin-bottom: 18px;
+}
+
+.desafio-detalhe-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.desafio-detalhe-banner svg {
+  width: 42px;
+  height: 42px;
+  color: var(--purple-light);
+  display: block;
+  margin: 54px auto;
+}
+
+.desafio-detalhe-titulo {
+  margin-bottom: 22px;
+}
+
+.desafio-detalhe-titulo h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.desafio-detalhe-titulo p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MODAL ADICIONAR JOGO
+========================================= */
+
+#modal-jogo-desafio .jogo-modo-opcoes {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+#modal-jogo-desafio .jogo-modo-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#modal-jogo-desafio .jogo-modo-btn.ativo {
+  border-color: var(--purple-light);
+  background: #292454;
+  color: #fff;
+}
+
+#modal-jogo-desafio .jogo-modo-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+#modal-jogo-desafio .jogo-modo-informacao {
+  margin: 10px 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#modal-jogo-desafio [hidden] {
+  display: none !important;
+}
+
+/* Respeitar atributo hidden nos botões */
+#desafios-conteudo [hidden],
+#adicionar-jogo-desafio[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   MODAL ADICIONAR JOGO — EXIBIÇÃO
+========================================= */
+
+#modal-jogo-desafio {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#modal-jogo-desafio.ativo {
+  display: flex;
+}
+
+#modal-jogo-desafio .modal-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 25px;
+  background: #292454;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   ACABAMENTO VISUAL — MODAL ADICIONAR JOGO
+========================================= */
+
+#modal-jogo-desafio .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+#modal-jogo-desafio .modal-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+}
+
+#modal-jogo-desafio .modal-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+#modal-jogo-desafio .modal-fechar:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Campos */
+
+#modal-jogo-desafio .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+#modal-jogo-desafio .form-group label {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#modal-jogo-desafio .form-group input,
+#modal-jogo-desafio .form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 7px;
+  outline: none;
+  background: #151f31;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#modal-jogo-desafio .form-group input:focus,
+#modal-jogo-desafio .form-group select:focus {
+  border-color: var(--purple-light);
+}
+
+#modal-jogo-desafio .form-group input::placeholder {
+  color: #8791a5;
+}
+
+#modal-jogo-desafio .form-group select option {
+  background: #151f31;
+  color: #fff;
+}
+
+/* Informação auxiliar */
+
+#modal-jogo-desafio .jogo-modo-informacao {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Botões inferiores */
+
+#modal-jogo-desafio .modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* =========================================
+   MODAL ASSOCIAR JOGO
+========================================= */
+
+#modal-associar-jogo {
+  position: fixed;
+  inset: 0;
+  z-index: 1002;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+#modal-associar-jogo.ativo {
+  display: flex;
+}
+
+#modal-associar-jogo .modal-container {
+  width: 100%;
+  max-width: 480px;
+  padding: 25px;
+  background: #292454;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+#modal-associar-jogo .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+#modal-associar-jogo .modal-header h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+}
+
+#modal-associar-jogo .modal-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+#modal-associar-jogo .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+#modal-associar-jogo .form-group label {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#modal-associar-jogo .form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 7px;
+  background: #151f31;
+  color: #fff;
+  font-size: 13px;
+}
+
+#modal-associar-jogo .jogo-modo-informacao {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#modal-associar-jogo .modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Respeitar o controle de visibilidade dos botões */
+#adicionar-desafio[hidden] {
+  display: none !important;
+}

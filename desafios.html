@@ -227,6 +227,174 @@
 
     </div>
 
+        <!-- MODAL: ADICIONAR JOGO -->
+    <div class="modal-overlay" id="modal-jogo-desafio">
+
+      <div class="modal-container">
+
+        <div class="modal-header">
+          <h2>Adicionar jogo</h2>
+
+          <button
+            type="button"
+            class="modal-fechar"
+            id="fechar-modal-jogo"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <!-- OPÇÕES DE CADASTRO -->
+        <div class="jogo-modo-opcoes">
+
+          <button
+            type="button"
+            class="jogo-modo-btn ativo"
+            id="modo-jogo-existente"
+          >
+            <i data-lucide="library"></i>
+            Jogo cadastrado
+          </button>
+
+          <button
+            type="button"
+            class="jogo-modo-btn"
+            id="modo-jogo-manual"
+          >
+            <i data-lucide="plus-circle"></i>
+            Cadastro manual
+          </button>
+
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="form-jogo-desafio">
+
+          <!-- JOGO JÁ CADASTRADO -->
+          <div id="painel-jogo-existente">
+
+            <div class="form-group">
+              <label for="jogo-existente">Selecionar jogo *</label>
+
+              <select id="jogo-existente" required>
+                <option value="">Selecione um jogo...</option>
+              </select>
+            </div>
+
+            <p class="jogo-modo-informacao">
+              O jogo será vinculado ao seu cadastro principal.
+            </p>
+
+          </div>
+
+          <!-- CADASTRO MANUAL -->
+          <div id="painel-jogo-manual" hidden>
+
+            <div class="form-group">
+              <label for="jogo-manual-nome">Nome do jogo *</label>
+
+              <input
+                type="text"
+                id="jogo-manual-nome"
+                placeholder="Ex.: Kirby's Dream Land"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="jogo-manual-plataforma">Plataforma</label>
+
+              <input
+                type="text"
+                id="jogo-manual-plataforma"
+                placeholder="Ex.: GAME BOY"
+              >
+            </div>
+
+            <p class="jogo-modo-informacao">
+              Você poderá vincular este jogo ao cadastro principal posteriormente.
+            </p>
+
+          </div>
+
+          <div class="modal-acoes">
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              id="cancelar-jogo-desafio"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="add-button">
+              <i data-lucide="plus"></i>
+              <span>Adicionar jogo</span>
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+      <!-- MODAL: ASSOCIAR JOGO AO CADASTRO PRINCIPAL -->
+    <div class="modal-overlay" id="modal-associar-jogo">
+
+      <div class="modal-container">
+
+        <div class="modal-header">
+          <h2>Associar jogo zerado</h2>
+
+          <button
+            type="button"
+            class="modal-fechar"
+            id="fechar-modal-associar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="form-associar-jogo">
+
+          <div class="form-group">
+            <label for="jogo-associar-existente">
+              Selecionar jogo do cadastro principal *
+            </label>
+
+            <select id="jogo-associar-existente" required>
+              <option value="">Selecione um jogo...</option>
+            </select>
+          </div>
+
+          <p class="jogo-modo-informacao">
+            Selecione o jogo correspondente entre os títulos já zerados.
+            A associação atualizará o status deste jogo no desafio.
+          </p>
+
+          <div class="modal-acoes">
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              id="cancelar-associar-jogo"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="add-button">
+              <i data-lucide="link"></i>
+              <span>Associar jogo</span>
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
 
   </main>
 
